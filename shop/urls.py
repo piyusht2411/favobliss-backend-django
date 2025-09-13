@@ -1,0 +1,68 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenRefreshView
+from .views import (
+    UserSignupView, CustomTokenObtainPairView, StoreViewSet,
+    ImageUploadView, VideoUploadView,
+    BrandListCreateView, BrandDetailView,
+    CategoryListCreateView, CategoryDetailView, SubCategoryByCategoryView,
+    ColorListCreateView, ColorDetailView,
+    CouponListCreateView, CouponDetailView,
+    SizeListCreateView, SizeDetailView,
+    LocationListCreateView, LocationDetailView,
+    LocationGroupListCreateView, LocationGroupDetailView,
+    SubCategoryListCreateView, SubCategoryDetailView,
+    SpecificationGroupListCreateView, SpecificationGroupDetailView,
+    SpecificationFieldListCreateView, SpecificationFieldDetailView,
+    ProductListCreateView, ProductDetailView,
+    ReviewListCreateView, ReviewDetailView,
+    RecentlyViewedView, HotDealsView, SearchItemView, order_views
+)
+
+router = DefaultRouter(trailing_slash=False)
+router.register(r'stores', StoreViewSet, basename='store')
+
+urlpatterns = [
+    path('auth/signup', UserSignupView.as_view(), name='user-signup'),
+    path('auth/login', CustomTokenObtainPairView.as_view(), name='token-obtain-pair'),
+    path('auth/refresh', TokenRefreshView.as_view(), name='token-refresh'),
+    path('upload-image', ImageUploadView.as_view(), name='upload-image'),
+    path('upload-video', VideoUploadView.as_view(), name='upload-video'),
+    path('<uuid:storeId>/brands', BrandListCreateView.as_view(), name='brand-list-create'),
+    path('<uuid:storeId>/brands/<uuid:brandId>', BrandDetailView.as_view(), name='brand-detail'),
+    path('<uuid:storeId>/category', CategoryListCreateView.as_view(), name='category-list-create'),
+    path('<uuid:storeId>/category/<uuid:categoryId>', CategoryDetailView.as_view(), name='category-detail'),
+    path('<uuid:storeId>/category/<uuid:categoryId>/subcategories', SubCategoryByCategoryView.as_view(), name='subcategory-by-category'),
+    path('<uuid:storeId>/color', ColorListCreateView.as_view(), name='color-list-create'),
+    path('<uuid:storeId>/color/<uuid:colorId>', ColorDetailView.as_view(), name='color-detail'),
+    path('<uuid:storeId>/coupons', CouponListCreateView.as_view(), name='coupon-list-create'),
+    path('<uuid:storeId>/coupons/<uuid:couponId>', CouponDetailView.as_view(), name='coupon-detail'),
+    path('<uuid:storeId>/sizes', SizeListCreateView.as_view(), name='size-list-create'),
+    path('<uuid:storeId>/sizes/<uuid:sizeId>', SizeDetailView.as_view(), name='size-detail'),
+    path('<uuid:storeId>/location', LocationListCreateView.as_view(), name='location-list-create'),
+    path('<uuid:storeId>/location/<uuid:locationId>', LocationDetailView.as_view(), name='location-detail'),
+    path('<uuid:storeId>/location-group', LocationGroupListCreateView.as_view(), name='location-group-list-create'),
+    path('<uuid:storeId>/location-group/<uuid:locationGroupId>', LocationGroupDetailView.as_view(), name='location-group-detail'),
+    path('<uuid:storeId>/subcategories', SubCategoryListCreateView.as_view(), name='subcategory-list-create'),
+    path('<uuid:storeId>/subcategories/<uuid:subCategoryId>', SubCategoryDetailView.as_view(), name='subcategory-detail'),
+    path('<uuid:storeId>/specification-fields', SpecificationFieldListCreateView.as_view(), name='specification-field-list-create'),
+    path('<uuid:storeId>/specification-field/<uuid:fieldId>', SpecificationFieldDetailView.as_view(), name='specification-field-detail'),
+    path('<uuid:storeId>/specification-group', SpecificationGroupListCreateView.as_view(), name='specification-group-list-create'),
+    path('<uuid:storeId>/specification-group/<uuid:groupId>', SpecificationGroupDetailView.as_view(), name='specification-group-detail'),
+    path('<uuid:storeId>/products', ProductListCreateView.as_view(), name='product-list-create'),
+    path('<uuid:storeId>/products/<uuid:productId>', ProductDetailView.as_view(), name='product-detail'),
+    path('<uuid:storeId>/products/<uuid:productId>/reviews', ReviewListCreateView.as_view(), name='review-list-create'),
+    path('<uuid:storeId>/products/<uuid:productId>/reviews/<uuid:reviewId>', ReviewDetailView.as_view(), name='review-detail'),
+    path('<uuid:storeId>/products/recently-viewed', RecentlyViewedView.as_view(), name='recently-viewed'),
+    path('<uuid:storeId>/products/hot-deals', HotDealsView.as_view(), name='hot-deals'),
+    path('<uuid:storeId>/search-item', SearchItemView.as_view(), name='search-item'),
+    path('', include(router.urls)),
+     path('api/<str:storeId>/orders/', order_views.OrderCreateView.as_view(), name='order-create'),
+    path('api/<str:storeId>/orders/<str:orderId>/', order_views.OrderGetView.as_view(), name='order-get'),
+    path('api/<str:storeId>/orders/<str:orderId>/', order_views.OrderUpdateView.as_view(), name='order-update'),
+    path('api/<str:storeId>/orders/<str:orderId>/cancel/', order_views.OrderCancelView.as_view(), name='order-cancel'),
+    path('api/<str:storeId>/orders/customer/<str:customerId>/', order_views.CustomerOrdersView.as_view(), name='customer-orders'),
+    path('api/<str:storeId>/orders/invoice/<str:orderId>/', order_views.OrderInvoiceView.as_view(), name='order-invoice'),
+    path('api/<str:storeId>/checkout/', order_views.CheckoutView.as_view(), name='checkout'),
+    path('api/web-hook/', order_views.WebhookView.as_view(), name='webhook'),
+]
